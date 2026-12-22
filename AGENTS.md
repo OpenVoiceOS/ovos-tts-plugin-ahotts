@@ -10,7 +10,7 @@ pip install ovos-tts-plugin-ahotts
 pip install .
 ```
 
-Runtime deps: `ovos-plugin-manager>=1.0.0,<3.0.0`, `pyahotts`.
+Runtime deps: `ovos-plugin-manager>=2.1.0`, `pyahotts`.
 
 ## Test
 
