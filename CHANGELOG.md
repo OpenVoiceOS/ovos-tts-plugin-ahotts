@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/tree/0.2.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/compare/0.2.0a4...0.2.1a1)
+
+**Merged pull requests:**
+
+- fix: accept ovos-plugin-manager 3 [\#32](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/pull/32) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.0a4](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/tree/0.2.0a4) (2026-09-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/compare/0.2.0a3...0.2.0a4)
@@ -79,6 +87,34 @@
 **Merged pull requests:**
 
 - Update requirements.txt [\#3](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/pull/3) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.1.1](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/tree/0.1.1) (2025-06-08)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/compare/0.1.1a1...0.1.1)
+
+**Merged pull requests:**
+
+- Release 0.1.1a1 [\#2](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/pull/2) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.1.1a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/tree/0.1.1a1) (2025-06-08)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/compare/0.1.0...0.1.1a1)
+
+**Merged pull requests:**
+
+- fix: compatibility with ovos-plugin-manager 1.X.X [\#1](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/pull/1) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.1.0](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/tree/0.1.0) (2025-03-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/compare/0.0.2...0.1.0)
+
+## [0.0.2](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/tree/0.0.2) (2024-12-15)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/compare/0.0.1...0.0.2)
+
+## [0.0.1](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/tree/0.0.1) (2024-12-15)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-ahotts/compare/7b3c8b5ea0796545c8adbfccb40a5adfd7279495...0.0.1)
 
 
 
