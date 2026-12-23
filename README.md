@@ -1,68 +1,83 @@
 # OVOS TTS Plugin AhoTTS
 
-An OVOS text-to-speech plugin for [AhoTTS](https://github.com/aholab/AhoTTS). It generates
-speech in Basque (`eu`) and Spanish (`es`).
+<!-- agent-hint
+covers: what the plugin does, how to install it and how to configure it
+source: ovos_tts_plugin_ahotts/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
+
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) text-to-speech plugin speaks Basque (`eu`) and Spanish (`es`). It uses [AhoTTS](https://github.com/aholab/AhoTTS) through the [pyahotts](https://github.com/TigreGotico/pyAhoTTS) binding. The synthesis runs on your machine and needs no model download and no cloud service.
 
 ## Install
 
 ```bash
-pip install ovos-tts-plugin-ahotts
+uv pip install --prerelease=allow ovos-tts-plugin-ahotts
 ```
+
+The flag lets `uv` select a prerelease. It is necessary because the stable version 0.1.1 requires an `ovos-plugin-manager` older than 2.0.0.
+
+Install the plugin in the Python environment that runs OpenVoiceOS. The engine inside `pyahotts` runs on Linux `x86_64` and `aarch64`.
 
 ## Configuration
 
+Add this to `mycroft.conf`:
+
 ```json
+{
   "tts": {
     "module": "ovos-tts-plugin-ahotts",
     "ovos-tts-plugin-ahotts": {
-        "lang": "eu"
+      "sentence_tokenize": true
     }
   }
+}
 ```
 
-## Docker
+| Key in `tts.ovos-tts-plugin-ahotts` | Default | Effect |
+| :--- | :--- | :--- |
+| `lang` | `tts.lang`, then the global `lang` | The language at load. It must be Basque (`eu`) or Spanish (`es`), with or without a region. Another value stops the load with a `ValueError`. |
+| `sentence_tokenize` | `false` | With `true`, the OpenVoiceOS TTS base class splits a spoken message into sentences and gives the plugin one sentence in each call. |
 
-A container that serves this plugin behind [OpenVoiceOS/ovos-tts-server](https://github.com/OpenVoiceOS/ovos-tts-server)'s
-ElevenLabs-compatible HTTP API on port `9666` is published to
-`ghcr.io/openvoiceos/ovos-tts-plugin-ahotts`.
+If your assistant uses another language, add `"lang": "eu"` or `"lang": "es"` to the plugin block. The language of a spoken message has priority over this key. See [how the plugin selects the language](docs/voices.md#how-the-plugin-selects-the-language).
 
-The image is fully self-contained and offline. `pyahotts` bundles the synthesis engine
-and all Basque and Spanish voice data, so the container needs no model download and no
-API key.
+## Example
 
-Run the container:
+```python
+from ovos_tts_plugin_ahotts import AhoTTSPlugin
 
-```bash
-docker run --rm -p 9666:9666 ghcr.io/openvoiceos/ovos-tts-plugin-ahotts:dev
+tts = AhoTTSPlugin({"lang": "eu"})
+tts.get_tts("Kaixo mundua", "kaixo.wav")
+tts.get_tts("Hola mundo", "hola.wav", lang="es")
 ```
 
-Or with compose:
+Each call writes a WAV file.
 
-```bash
-docker compose up
-```
+## Limits
 
-The served language defaults to Basque (`eu`) and is set by the `AHOTTS_LANG` build arg
-(`eu` or `es`). To switch it, rebuild the image:
+- Keep `sentence_tokenize` set to `true`. The engine synthesizes one sentence in each call. The other sentences of the text come out of later calls.
+- The engine reads accented letters and `ñ` incorrectly ([pyAhoTTS issue 25](https://github.com/TigreGotico/pyAhoTTS/issues/25)).
 
-```bash
-docker build --build-arg AHOTTS_LANG=es -t ahotts-es .
-```
+See [all limits](docs/voices.md#limits).
 
-## Related projects
+## Documentation
 
-- [OpenVoiceOS/ovos-tts-server](https://github.com/OpenVoiceOS/ovos-tts-server): the HTTP server this plugin's Docker image runs behind.
-- [OpenVoiceOS/ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager): loads and manages this plugin at runtime.
-- [aholab/AhoTTS](https://github.com/aholab/AhoTTS): the upstream synthesis engine this plugin wraps.
+| Page | What you get there |
+| :--- | :--- |
+| [Languages and voices](docs/voices.md) | The languages, the language selection, the audio format and the limits |
+| [Use from Python](docs/python.md) | The `AhoTTSPlugin` class, its method and its errors |
+| [Server container](docs/docker.md) | The plugin as an HTTP server in Docker |
+| [OVOS technical manual: TTS plugins](https://openvoiceos.github.io/beta-technical-manual/tts-plugins-reference/) | The entry for this plugin among the other TTS plugins |
 
 ## Credits
 
-This plugin was developed by [TigreGotico](https://tigregotico.pt) for OpenVoiceOS under the [ILENIA](https://proyectoilenia.es) project.
+[TigreGotico](https://tigregotico.pt) developed this plugin for OpenVoiceOS under the [ILENIA](https://proyectoilenia.es) project.
 
-<img src="img.png" width="128"/>
+<img src="img.png" width="128" alt="Logos of the funding bodies"/>
 
 > This plugin was funded by the Ministerio para la Transformación Digital y de la Función Pública and Plan de Recuperación, Transformación y Resiliencia - Funded by EU – NextGenerationEU within the framework of the project [ILENIA](https://proyectoilenia.es) with reference 2022/TL22/00215337
 
 ## License
 
-Apache-2.0
+The plugin has the [Apache-2.0 license](LICENSE). The engine and the voices come with `pyahotts` under other terms, GPL-3.0+ for the engine and CC BY-SA 3.0 for the voices. See the [pyAhoTTS licensing page](https://github.com/TigreGotico/pyAhoTTS/blob/dev/docs/licensing.md).
