@@ -137,8 +137,8 @@ check("image names", set(re.findall(r"ghcr\.io/[\w/-]+", docker)), {image.group(
 check("compose tag", re.findall(r"names the `(\w+)` tag", docker), [image.group(2)])
 workflow = read(".github/workflows/docker.yml")
 branches = dict(re.findall(r"value=(\w+),enable=\$\{\{ github\.ref == 'refs/heads/(\w+)'", workflow))
-table = {r[0].strip("`"): r[1].split("`")[1] for r in rows(docker, "| Tag ")}
-check("tag table", table, branches)
+built = re.findall(r"A push to the `(\w+)` branch builds the `(\w+)` tag", docker)
+check("dev tag", built, [(branches["dev"], "dev")])
 
 for e in errors:
     print(e)

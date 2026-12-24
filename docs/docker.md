@@ -38,12 +38,7 @@ The synthesis is local: the container needs no model download and no cloud API k
 
 The `docker.yml` workflow publishes `ghcr.io/openvoiceos/ovos-tts-plugin-ahotts`. It builds the image on a GitHub `ubuntu-latest` runner with no platform list, so the image is for `x86_64`. On `aarch64`, build the image on your machine.
 
-| Tag | Source of the build |
-| :--- | :--- |
-| `dev` | a push to `dev` |
-| `latest` | a push to `master` |
-
-The workflow also adds a `sha-<commit>` tag to each image that it publishes.
+A push to the `dev` branch builds the `dev` tag. The workflow also adds a `sha-<commit>` tag to each image that it publishes.
 
 ## Build the image
 
@@ -56,7 +51,7 @@ docker run --rm -p 9666:9666 ahotts-es
 
 ## Compose
 
-The `docker-compose.yml` file runs the server on port `9666` and checks `/status`. Its `image` line names the `latest` tag. To run the `dev` image, change the tag on that line to `dev`. Then start it:
+The `docker-compose.yml` file runs the server on port `9666` and checks `/status`. Its `image` line names the `latest` tag, which the registry does not hold. Change the tag on that line to `dev`. Then start it:
 
 ```bash
 docker compose up

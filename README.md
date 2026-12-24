@@ -74,7 +74,7 @@ See [all limits](docs/voices.md#limits).
 
 [TigreGotico](https://tigregotico.pt) developed this plugin for OpenVoiceOS under the [ILENIA](https://proyectoilenia.es) project.
 
-<img src="img.png" width="128" alt="Logos of the funding bodies"/>
+<img src="img.png" width="128" alt="Logo of the ILENIA project"/>
 
 > This plugin was funded by the Ministerio para la Transformación Digital y de la Función Pública and Plan de Recuperación, Transformación y Resiliencia - Funded by EU – NextGenerationEU within the framework of the project [ILENIA](https://proyectoilenia.es) with reference 2022/TL22/00215337
 
