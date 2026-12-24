@@ -12,7 +12,6 @@
 #
 from ovos_plugin_manager.templates.tts import TTS
 from ovos_utils import classproperty
-from ovos_utils.log import LOG
 from pyahotts import AhoTTS
 
 
@@ -32,16 +31,16 @@ class AhoTTSPlugin(TTS):
         Arguments:
             sentence (str): Sentence to generate audio for
             wav_file (str): output file path
-            lang (str): optional language override
+            lang (str): optional language override, Basque or Spanish
             voice (str): accepted for API compatibility; ahotts has a single
                 voice per language so it is ignored.
         Returns:
             Tuple ((str) written file, None)
         """
-        lang = (lang or self.lang).split("-")[0]
+        requested = lang or self.lang
+        lang = requested.split("-")[0]
         if lang not in ["es", "eu"]:
-            LOG.warning(f"Unsupported language! using default 'eu'")
-            lang = "eu"
+            raise ValueError(f"unsupported language: {requested}")
 
         self.engine.get_tts(sentence, lang, wav_file)
 
