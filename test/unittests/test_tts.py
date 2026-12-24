@@ -40,10 +40,16 @@ class TestAhoTTSPlugin(unittest.TestCase):
         # no explicit lang -> falls back to the plugin's configured lang (eu)
         self._synth("kaixo")
 
-    def test_unsupported_lang_falls_back_to_basque(self):
-        # unsupported langs must not crash; the plugin logs a warning and
-        # synthesises with the default 'eu' voice instead.
-        self._synth("hello world", lang="en")
+    def test_a_region_selects_the_language(self):
+        self._synth("hola mundo", lang="es-ES")
+
+    def test_unsupported_language_is_refused(self):
+        for lang in ("en", "pt-PT"):
+            path = os.path.join(tempfile.mkdtemp(), "out.wav")
+            with self.subTest(lang=lang), \
+                    self.assertRaisesRegex(ValueError, lang):
+                self.tts.get_tts("hello world", path, lang=lang)
+            self.assertFalse(os.path.exists(path))
 
     def test_available_languages(self):
         self.assertEqual(AhoTTSPlugin.available_languages, {"es", "eu"})
