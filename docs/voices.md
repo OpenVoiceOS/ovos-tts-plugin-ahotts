@@ -53,7 +53,7 @@ The plugin writes a WAV file with one channel, 16 bits and 16 kHz. It returns no
 
 ## Limits
 
-**One sentence in each call.** The engine synthesizes one sentence in each call. The other sentences of the text stay in the engine. A later call in the same language then returns them instead of its own audio. The TTS cache keeps that audio for the later text. The [pyahotts limits](https://github.com/TigreGotico/pyAhoTTS/blob/dev/docs/usage.md#limits) describe this behavior.
+**One sentence in each call.** The engine synthesizes one sentence in each call. The other sentences of the text stay in the engine. A later call in the same language then returns them instead of its own audio. The TTS cache keeps that audio for the later text. [pyAhoTTS issue 27](https://github.com/TigreGotico/pyAhoTTS/issues/27) tracks this.
 
 With `sentence_tokenize` set to `true`, a spoken message goes to the plugin one sentence at a time. The setting does not apply to three paths: a direct call of `get_tts`, the [server container](docker.md), and a client that asks `ovos-audio` for base64 audio. On these paths, send one sentence in each call.
 

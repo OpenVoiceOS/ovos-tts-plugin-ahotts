@@ -56,7 +56,7 @@ Each call writes a WAV file.
 
 ## Limits
 
-- Keep `sentence_tokenize` set to `true`. The engine synthesizes one sentence in each call. The other sentences of the text come out of later calls.
+- Keep `sentence_tokenize` set to `true`. The engine synthesizes one sentence in each call. The other sentences of the text come out of later calls ([pyAhoTTS issue 27](https://github.com/TigreGotico/pyAhoTTS/issues/27)).
 - The engine reads accented letters and `ñ` incorrectly ([pyAhoTTS issue 25](https://github.com/TigreGotico/pyAhoTTS/issues/25)).
 
 See [all limits](docs/voices.md#limits).
