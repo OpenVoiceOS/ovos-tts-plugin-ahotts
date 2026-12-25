@@ -1,59 +1,47 @@
 # ovos-tts-plugin-ahotts
 
-OVOS TTS plugin wrapping the AhoTTS engine (via `pyahotts`) for Basque (`eu`) and Spanish (`es`) speech synthesis.
+An OpenVoiceOS text-to-speech plugin that speaks Basque (`eu`) and Spanish (`es`) through `pyahotts`.
 
-## Setup
+## Map
+
+| Path | Content |
+| :--- | :--- |
+| `ovos_tts_plugin_ahotts/__init__.py` | `AhoTTSPlugin`, the whole plugin |
+| `ovos_tts_plugin_ahotts/version.py` | The version |
+| `pyproject.toml` | Metadata, dependencies and the `opm.tts` entry point |
+| `test/unittests/` | Unit tests that synthesize real audio |
+| `test/end2end/` | The intelligibility test: TTS, then speech recognition, with ovoscope |
+| `Dockerfile`, `docker-compose.yml` | The TTS server container |
+| `docs/` | The pages, and `check_examples.py`, which compares them with the source |
+| `.github/workflows/` | CI |
+
+## Commands
 
 ```bash
-pip install ovos-tts-plugin-ahotts
-# or from source
-pip install .
+uv venv
+uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
+.venv/bin/pytest test/unittests
+ruff check .
+python3 docs/check_examples.py
 ```
 
-Runtime deps: `ovos-plugin-manager>=2.1.0`, `pyahotts`.
+- `build-tests.yml` builds the package, installs it with the `test` extra and runs `pytest test/unittests`.
+- `lint.yml` runs `ruff check` through the shared workflow of `gh-automations`.
+- `tts-intelligibility.yml` runs `pytest test/end2end/test_tts_intelligibility.py`. It reports the score and does not fail the build.
+- `opm-check.yml` runs the shared plugin check of `gh-automations`.
+- The other checks are `license_check.yml`, `pip_audit.yml`, `repo-health.yml` and `release-preview.yml`.
 
-## Test
+## Rules that the tests and workflows enforce
 
-No test suite exists. The module ships a manual smoke entry:
+- A configured language other than `es` or `eu` raises a `ValueError` (`test_rejects_unsupported_config_lang`).
+- `get_tts` with another `lang` argument must not raise (`test_unsupported_lang_falls_back_to_basque`).
+- `available_languages` is `{"es", "eu"}` (`test_available_languages`).
+- `get_tts` returns `(wav_file, None)` and writes a file that is not empty.
+- `release_workflow.yml` writes `version.py`. Do not edit it.
+- `docker.yml` builds the image on each pull request that changes `Dockerfile`, `.dockerignore`, `pyproject.toml` or `docker.yml`.
+- Open pull requests against `dev`.
 
-```bash
-python -m ovos_tts_plugin_ahotts   # synthesizes "kaixo mundua" to /tmp/test.wav
-```
+## Traps
 
-## Lint/Typecheck
-
-None configured.
-
-## Layout
-
-- `ovos_tts_plugin_ahotts/__init__.py` — `AhoTTSPlugin(TTS)`, the whole implementation. Constructs `pyahotts.AhoTTS`, validates `lang` is `es`/`eu`, implements `get_tts(sentence, wav_file, lang)` returning `(wav_file, None)` (no phonemes), and advertises `available_languages = {"es", "eu"}`.
-- `ovos_tts_plugin_ahotts/version.py` — version block consumed by `setup.py`.
-- `setup.py` — packaging; entry point.
-
-Entry-point group: `mycroft.plugin.tts` → `ovos-tts-plugin-ahotts = ovos_tts_plugin_ahotts:AhoTTSPlugin`. This is the OPM TTS plugin group.
-
-Config block (`mycroft.conf`):
-
-```json
-"tts": {"module": "ovos-tts-plugin-ahotts",
-        "ovos-tts-plugin-ahotts": {"lang": "eu"}}
-```
-
-## Conventions
-
-- Branches: work on `dev`, stable on `master`. NEVER use `main`.
-- Never edit `version.py`; gh-automations bumps semver from conventional-commit prefixes (`feat:`/`fix:`/`feat!:`).
-- New repos private by default.
-- Commit identity: JarbasAi <jarbasai@mailfence.com>.
-- Reference `OpenVoiceOS/gh-automations` reusable workflows at `@dev`.
-- No Neon/`neon-*` references.
-- No meta-commentary (no history, no dates) in docs/commits/code.
-- CI is provided by OpenVoiceOS/gh-automations.
-
-## Gotchas
-
-- `build_tests.yml` is bespoke (not a gh-automations reusable workflow), has broken YAML indentation under the "Build Source Packages" step, and tries to `pip install .[audio-backend,mark1,stt,...]` extras this repo does not define — it cannot pass as written.
-- `release_workflow.yml` / `publish_stable.yml` reference `TigreGotico/gh-automations/...@master`, not `OpenVoiceOS/gh-automations@dev`.
-- `setup.py` classifiers list Python 2.7 / 3.0–3.6, but CI targets 3.11/3.14 — stale metadata.
-- The synthesis quality and language coverage depend entirely on the external `pyahotts`/AhoTTS engine; unsupported langs fall back to `eu` with a warning.
-- Committed build artifact: `ovos_tts_plugin_ahotts.egg-info/` is tracked.
+- The `pyahotts` engine synthesizes one sentence in each call. Keep test texts to one sentence.
+- A change to the plugin name, the class, the `get_tts` signature, the languages or the container settings needs the same change in `docs/`.
